@@ -1,8 +1,10 @@
 name: Daily Script
+
 on:
   schedule:
     - cron: '0 7 * * *'
   workflow_dispatch:
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -13,10 +15,7 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python main.py
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
-                name: video
-        path: video.mp4
-                  
+          name: video
+          path: video.mp4
