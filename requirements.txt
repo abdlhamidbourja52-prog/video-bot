@@ -1,2 +1,5 @@
 gTTS
 moviepy
+numpy
+imageio
+imageio-ffmpeg
