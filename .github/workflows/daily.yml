@@ -1,21 +1,23 @@
-name: Daily Script
-
-on:
-  schedule:
-    - cron: '0 7 * * *'
-  workflow_dispatch:
-
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python main.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: video
-          path: video.mp4
+1  name: Daily Video
+2
+3  on:
+4    schedule:
+5      - cron: '0 8 * * *'
+6    workflow_dispatch:
+7
+8  jobs:
+9    build:
+10     runs-on: ubuntu-latest
+11     steps:
+12       - uses: actions/checkout@v4
+13       - uses: actions/setup-python@v5
+14         with:
+15           python-version: '3.11'
+16       - run: pip install -r requirements.txt
+17       - run: python main.py
+18         env:
+19           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+20       - uses: actions/upload-artifact@v4
+21         with:
+22           name: video
+23           path: video.mp4
