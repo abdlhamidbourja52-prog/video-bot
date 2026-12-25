@@ -1,4 +1,4 @@
-gTTS
+edge-tts
 moviepy
 numpy
 imageio
