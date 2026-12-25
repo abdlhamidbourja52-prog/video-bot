@@ -3,5 +3,4 @@ edge-tts
 moviepy
 numpy
 imageio
-imageio-ffmpeg
 Pillow
