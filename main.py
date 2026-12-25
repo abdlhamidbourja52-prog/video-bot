@@ -3,16 +3,15 @@ from PIL import Image, ImageDraw, ImageFont
 from moviepy import VideoFileClip, AudioFileClip
 import edge_tts
 
-# كتب القصة بالدارجة، جمل قصيرة وحماسية بحال الريل
-story = "واش فراسك! اكبر صالة فالمغرب! اكثر من عشرة الاف متر مربع! فيها جوج بيسينات! فيها باسكيط! فيها كورة! فيها بادل! فيها كلشي فبلاصة وحدة! هادي ماشي صالة عادية! هادي هي بيغ رامي بريميوم! واش واجد؟"
+story = "كان يا ما كان، في مدينة بعيدة، كان هناك شاب اسمه يوسف. كان لديه حلم كبير، وكان الجميع يسخر منه. لكن يوسف لم يستسلم أبدا. عمل ليلا ونهارا، وفي النهاية، نجح نجاحا كبيرا. العبرة، لا تستسلم أبدا لحلمك."
 
 async def make_voice():
-    # Jamal مغربي، +15% سرعة باش يولي حماسي، +10Hz باش يولي نقي وواضح
-    comm = edge_tts.Communicate(story, "ar-MA-JamalNeural", rate="+15%", pitch="+10Hz")
+    # صوت فصحى عميق، بطيء، سينمائي
+    comm = edge_tts.Communicate(story, "ar-SA-HamedNeural", rate="-10%", pitch="-10Hz")
     await comm.save("voice.mp3")
 
 asyncio.run(make_voice())
-audio = AudioFileClip("voice.mp3").with_volume_scaled(1.5) # نعليو الصوت
+audio = AudioFileClip("voice.mp3").with_volume_scaled(1.5)
 dur = audio.duration
 
 W, H = 720, 1280
