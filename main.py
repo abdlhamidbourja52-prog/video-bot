@@ -16,7 +16,7 @@ prompt = f"""
 في الأخير: تابعنا لتصلك القصة القادمة
 بالفصحى فقط، بلا هاشتاغات، بلا نجوم، فقط النص الذي سيقال
 """
-chat = client.chat.completions.create(model="llama-3.3-70b-versatile", messages=[{"role": "user", "content": prompt}])
+chat = client.chat.completions.create(model="llama-3.1-8b-instant", messages=[{"role": "user", "content": prompt}])
 story = chat.choices[0].message.content
 print(story)
 open("script.txt","w",encoding="utf-8").write(story)
