@@ -1,6 +1,10 @@
 groq
 edge-tts
 moviepy
+Pillow
 numpy
 imageio
-Pillow
+imageio-ffmpeg
+arabic-reshaper
+python-bidi
+requests
