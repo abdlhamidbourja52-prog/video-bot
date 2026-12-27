@@ -1,9 +1,11 @@
 name: Daily Video
-
-"on":
+on:
   schedule:
     - cron: '0 8 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
